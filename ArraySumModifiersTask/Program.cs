@@ -13,9 +13,25 @@ class MyClass
         }
     }
     
-    static void SumRef(ref int[] mainArray, long sumResult, Stopwatch sw)
+    static void SumRef(ref int[] mainArray, long sumResult, byte measurementСycles, uint totalTime, Stopwatch sw)
     {
+        Console.WriteLine();
         
+        sw.Start();
+        
+        for (int i = 0; i < measurementСycles; i++)
+        {
+            for (int j = 0; j < mainArray.Length; j++)
+            {
+                sumResult += mainArray[j];
+            }
+            Console.WriteLine($"Cycle {i + 1}: {sw.ElapsedMilliseconds} ms, sum: {sumResult}");
+            totalTime += (uint)sw.ElapsedMilliseconds;
+            sw.Restart();
+            sumResult = 0;
+        }
+        Console.WriteLine($"\nWith method \"ref\" Total time working cycles -> {totalTime} ms\tAverage execution time -> {(float)totalTime / measurementСycles} ms");
+        sw.Stop();
     }
     
     static void SumOut()
@@ -25,6 +41,8 @@ class MyClass
     
     static void SumIn(in int[] mainArray, long sumResult, byte measurementСycles, uint totalTime, Stopwatch sw)
     {
+        Console.WriteLine();
+        
         sw.Start();
         
         for (int i = 0; i < measurementСycles; i++)
@@ -60,7 +78,7 @@ class MyClass
         
         GenerateArray(mainArray);
 
-        //SumRef(ref mainArray, sumResult, sw);
+        SumRef(ref mainArray, sumResult,  measurementСycles, totalTime, sw);
         SumIn(in mainArray, sumResult, measurementСycles, totalTime, sw);
     }
 }
