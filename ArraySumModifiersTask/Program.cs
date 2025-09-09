@@ -77,14 +77,30 @@ class MyClass
         sw.Stop();
     }
     
-    static void SumParams()
+    static void SumParams(in int[] mainArray, long sumResult, byte measurementСycles, uint totalTime, Stopwatch sw)
     {
+        Console.WriteLine();
         
+        sw.Start();
+        
+        for (int i = 0; i < measurementСycles; i++)
+        {
+            for (int j = 0; j < mainArray.Length; j++)
+            {
+                sumResult += mainArray[j];
+            }
+            Console.WriteLine($"Cycle {i + 1}: {sw.ElapsedMilliseconds} ms, sum: {sumResult}");
+            totalTime += (uint)sw.ElapsedMilliseconds;
+            sw.Restart();
+            sumResult = 0;
+        }
+        Console.WriteLine($"\nWith method \"Params\" Total time working cycles -> {totalTime} ms\tAverage execution time -> {(float)totalTime / measurementСycles} ms");
+        sw.Stop();
     }
     
     static void Main()
     {
-        const uint arraySize = 100000000;
+        const uint arraySize = 1000000000;
         int[] mainArray = new int[arraySize];
 
         var sw = new Stopwatch();
@@ -98,5 +114,6 @@ class MyClass
         SumRef(ref mainArray, sumResult,  measurementСycles, totalTime, sw);
         SumIn(in mainArray, sumResult, measurementСycles, totalTime, sw);
         SumOut(mainArray, sumResult, measurementСycles, out totalTime, sw);
+        SumParams(in mainArray, sumResult, measurementСycles, totalTime, sw);
     }
 }
