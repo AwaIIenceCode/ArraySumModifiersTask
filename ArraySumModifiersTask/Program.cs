@@ -109,7 +109,7 @@ class MyClass
     
     static void Main()
     {
-        const uint arraySize = 1000000;
+        const uint arraySize = 10000000;
         int[] mainArray = new int[arraySize];
         GenerateArray(mainArray);
 
